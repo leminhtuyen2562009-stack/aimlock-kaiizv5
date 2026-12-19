@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>AIMLOCK V5.0 - KAIIZ</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    color:white;
+    background:
+    radial-gradient(circle at 50% 0%,#4b0909 0%,transparent 45%),
+    #080808;
+    overflow-x:hidden;
+}
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,0,0,.04),
+        transparent
+    );
+    pointer-events:none;
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    margin:auto;
+    padding:20px 16px 35px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#ff2020;
+    text-shadow:0 0 15px red;
+}
+
+.version{
+    font-size:11px;
+    color:#ff5555;
+    border:1px solid #7c1717;
+    padding:6px 10px;
+    border-radius:20px;
+}
+
+.glow{
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{box-shadow:0 0 5px #ff000033}
+    to{box-shadow:0 0 20px #ff000088}
+}
+
+.card{
+    background:rgba(22,22,22,.92);
+    border:1px solid #391414;
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:16px;
+    box-shadow:0 10px 35px #0008;
+}
+
+h2{
+    font-size:23px;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#888;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    margin:8px 0;
+    background:#101010;
+    border:1px solid #333;
+    border-radius:11px;
+    color:white;
+    outline:none;
+    font-size:14px;
+}
+
+input:focus{
+    border-color:#ff2525;
+    box-shadow:0 0 12px #ff000033;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    transition:.25s;
+}
+
+.main-btn{
+    width:100%;
+    padding:15px;
+    margin-top:12px;
+    background:linear-gradient(90deg,#a80000,#ff2525);
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    border-radius:11px;
+    box-shadow:0 0 18px #ff000044;
+}
+
+.main-btn:active{
+    transform:scale(.97);
+}
+
+.small-text{
+    text-align:center;
+    color:#777;
+    font-size:11px;
+    margin-top:17px;
+}
+
+#dashboard{
+    display:none;
+}
+
+.status{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.online{
+    color:#ff3939;
+    font-size:12px;
+}
+
+.dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:#ff2525;
+    border-radius:50%;
+    margin-right:5px;
+    box-shadow:0 0 10px red;
+}
+
+.hero{
+    text-align:center;
+    padding:28px 10px;
+}
+
+.hero-icon{
+    font-size:55px;
+    filter:drop-shadow(0 0 15px red);
+    margin-bottom:12px;
+}
+
+.hero h2{
+    font-size:27px;
+    letter-spacing:3px;
+}
+
+.hero p{
+    color:#888;
+    font-size:12px;
+    margin-top:8px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:16px;
+}
+
+.stat{
+    background:#171111;
+    border:1px solid #451515;
+    border-radius:14px;
+    padding:16px;
+}
+
+.stat small{
+    color:#888;
+    font-size:11px;
+}
+
+.stat h3{
+    color:#ff3939;
+    font-size:20px;
+    margin-top:9px;
+}
+
+.section-title{
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:17px;
+}
+
+.feature{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 0;
+    border-bottom:1px solid #292020;
+}
+
+.feature:last-child{
+    border:0;
+}
+
+.feature-info b{
+    display:block;
+    font-size:13px;
+}
+
+.feature-info small{
+    color:#777;
+    font-size:11px;
+    display:block;
+    margin-top:5px;
+}
+
+.switch{
+    width:44px;
+    height:24px;
+    background:#333;
+    border-radius:20px;
+    position:relative;
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.switch:after{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:white;
+    border-radius:50%;
+    top:3px;
+    left:3px;
+    transition:.25s;
+}
+
+.switch.active{
+    background:#d90000;
+}
+
+.switch.active:after{
+    left:23px;
+}
+
+.menu{
+    display:flex;
+    justify-content:space-around;
+    background:#151010;
+    border:1px solid #401515;
+    padding:14px 5px;
+    border-radius:14px;
+    margin-bottom:17px;
+}
+
+.menu button{
+    background:none;
+    color:#777;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.menu button.active{
+    color:#ff3030;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+    animation:fade .3s ease;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.log{
+    font-size:12px;
+    color:#aaa;
+    line-height:2.2;
+    border-bottom:1px solid #282020;
+    padding:7px 0;
+}
+
+.log span{
+    color:#ff4545;
+}
+
+#toast{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:#a90000;
+    color:white;
+    padding:13px 20px;
+    border-radius:10px;
+    font-size:12px;
+    opacity:0;
+    transition:.3s;
+    z-index:99;
+    white-space:nowrap;
+    max-width:90%;
+}
+
+#toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+.footer{
+    text-align:center;
+    color:#555;
+    font-size:10px;
+    margin-top:22px;
+}
+
+.loading{
+    pointer-events:none;
+    opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PHẦN ĐẦU -->
+<div class="header">
+    <div class="logo">AIM<span>LOCK</span></div>
+    <div class="version">PHIÊN BẢN 5.0</div>
+</div>
+
+<!-- ĐĂNG NHẬP -->
+<div id="login" class="card glow">
+
+    <div class="hero">
+        <div class="hero-icon">🔴</div>
+        <h2>AIMLOCK V5</h2>
+        <p>HỆ THỐNG ĐIỀU KHIỂN THẾ HỆ MỚI</p>
+    </div>
+
+    <input id="user" type="text"
+    placeholder="✦ Nhập tài khoản">
+
+    <input id="pass" type="password"
+    placeholder="✦ Nhập mật khẩu">
+
+    <button onclick="togglePassword()"
+    style="background:none;color:#ff4444;font-size:12px">
+        Hiện / Ẩn mật khẩu
+    </button>
+
+    <button class="main-btn" onclick="login()">
+        ĐĂNG NHẬP HỆ THỐNG
+    </button>
+
+    <div class="small-text">
+        ĐĂNG NHẬP AN TOÀN • PHIÊN BẢN 5.0
+    </div>
+</div>
+
+<!-- BẢNG ĐIỀU KHIỂN -->
+<div id="dashboard">
+
+    <div class="card hero">
+        <div class="status">
+            <span class="online">
+                <span class="dot"></span> HỆ THỐNG TRỰC TUYẾN
+            </span>
+            <span style="color:#777;font-size:11px">
+                V5.0 PRO
+            </span>
+        </div>
+
+        <div style="margin-top:25px">
+            <div class="hero-icon">⚡</div>
+            <h2>AIMLOCK V5.0</h2>
+            <p>CHÀO MỪNG BẠN ĐẾN VỚI HỆ THỐNG</p>
+        </div>
+    </div>
+
+    <!-- THỐNG KÊ -->
+    <div class="stats">
+        <div class="stat">
+            <small>TRẠNG THÁI</small>
+            <h3 id="system">SẴN SÀNG</h3>
+        </div>
+
+        <div class="stat">
+            <small>PHIÊN BẢN</small>
+            <h3>5.0.0</h3>
+        </div>
+
+        <div class="stat">
+            <small>CHẾ ĐỘ</small>
+            <h3 id="mode">BÌNH THƯỜNG</h3>
+        </div>
+
+        <div class="stat">
+            <small>THỜI GIAN</small>
+            <h3 id="clock">00:00</h3>
+        </div>
+    </div>
+
+    <!-- THANH MENU -->
+    <div class="menu">
+        <button class="active" onclick="openPage('home',this)">
+            ◈ Trang chủ
+        </button>
+        <button onclick="openPage('config',this)">
+            ⚙ Cài đặt
+        </button>
+        <button onclick="openPage('history',this)">
+            ▤ Nhật ký
+        </button>
+        <button onclick="openPage('about',this)">
+            ◉ Giới thiệu
+        </button>
+    </div>
+
+    <!-- TRANG CHỦ -->
+    <div id="home" class="page active">
+
+        <div class="card">
+            <div class="section-title">
+                ◈ TRUNG TÂM ĐIỀU KHIỂN
+            </div>
+
+            <div class="feature">
+                <div class="feature-info">
+                    <b>Bảo vệ hệ thống</b>
+                    <small>Chế độ bảo vệ giao diện</small>
+                </div>
+                <div class="switch active"
+                onclick="toggle(this,'Bảo vệ hệ thống')"></div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-info">
+                    <b>Chế độ hiệu năng</b>
+                    <small>Chế độ hiệu năng mô phỏng</small>
+                </div>
+                <div class="switch"
+                onclick="toggle(this,'Chế độ hiệu năng')"></div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-info">
+                    <b>Giao diện thông minh</b>
+                    <small>Tùy chỉnh giao diện thông minh</small>
+                </div>
+                <div class="switch active"
+                onclick="toggle(this,'Giao diện thông minh')"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">
+                ⚡ THAO TÁC NHANH
+            </div>
+
+            <button class="main-btn" onclick="activate()">
+                🚀 KÍCH HOẠT HỆ THỐNG
+            </button>
+
+            <button class="main-btn"
+            style="background:#222;border:1px solid #444"
+            onclick="resetSystem()">
+                ↻ ĐẶT LẠI CẤU HÌNH
+            </button>
+        </div>
+
+    </div>
+
+    <!-- CÀI ĐẶT -->
+    <div id="config" class="page">
+
+        <div class="card">
+            <div class="section-title">
+                ⚙ CÀI ĐẶT GIAO DIỆN
+            </div>
+
+            <div class="feature">
+                <div class="feature-info">
+                    <b>Hiệu ứng ánh sáng đỏ</b>
+                    <small>Bật hoặc tắt hiệu ứng neon</small>
+                </div>
+                <div class="switch active"
+                onclick="toggle(this,'Ánh sáng đỏ')"></div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-info">
+                    <b>Hiệu ứng chuyển động</b>
+                    <small>Bật hoặc tắt hoạt ảnh</small>
+                </div>
+                <div class="switch active"
+                onclick="toggle(this,'Chuyển động')"></div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-info">
+                    <b>Chế độ nền tối</b>
+                    <small>Giao diện màu đen</small>
+                </div>
+                <div class="switch active"
+                onclick="toggle(this,'Nền tối')"></div>
+            </div>
+
+            <button class="main-btn"
+            onclick="notify('Đã lưu cài đặt giao diện!')">
+                LƯU CÀI ĐẶT
+            </button>
+        </div>
+
+    </div>
+
+    <!-- NHẬT KÝ -->
+    <div id="history" class="page">
+
+        <div class="card">
+            <div class="section-title">
+                ▤ LỊCH SỬ HOẠT ĐỘNG
+            </div>
+
+            <div id="logs">
+                <div class="log">
+                    <span>[HỆ THỐNG]</span> Khởi tạo giao diện
+                </div>
+                <div class="log">
+                    <span>[SẴN SÀNG]</span> Hệ thống đã sẵn sàng
+                </div>
+            </div>
+
+            <button class="main-btn" onclick="clearLogs()">
+                XÓA NHẬT KÝ
+            </button>
+        </div>
+
+    </div>
+
+    <!-- GIỚI THIỆU -->
+    <div id="about" class="page">
+
+        <div class="card">
+            <div class="hero">
+                <div class="hero-icon">🔴</div>
+                <h2>AIMLOCK V5.0</h2>
+                <p>GIAO DIỆN ĐIỀU KHIỂN HIỆN ĐẠI</p>
+            </div>
+
+            <div class="feature">
+                <b>Nhà phát triển</b>
+                <span style="color:#ff4444">Kaiiz</span>
+            </div>
+
+            <div class="feature">
+                <b>Phiên bản</b>
+                <span>5.0.0</span>
+            </div>
+
+            <div class="feature">
+                <b>Thiết bị hỗ trợ</b>
+                <span>iOS / Android</span>
+            </div>
+
+            <div class="feature">
+                <b>Phong cách</b>
+                <span>Đen đỏ 4.0</span>
+            </div>
+
+            <button class="main-btn" onclick="copyInfo()">
+                📋 SAO CHÉP THÔNG TIN
+            </button>
+
+            <button class="main-btn"
+            style="background:#222"
+            onclick="logout()">
+                ĐĂNG XUẤT
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    AIMLOCK V5.0 © 2026 • PHÁT TRIỂN BỞI KAIIZ
+</div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+// THÔNG TIN ĐĂNG NHẬP
+const USERNAME = "kaiiz";
+const PASSWORD = "timvashare";
+
+// ĐĂNG NHẬP
+function login(){
+
+    let u = document.getElementById("user").value.trim();
+    let p = document.getElementById("pass").value;
+
+    if(u === USERNAME && p === PASSWORD){
+
+        document.getElementById("login").style.display="none";
+        document.getElementById("dashboard").style.display="block";
+
+        addLog("Đăng nhập thành công");
+        notify("Đăng nhập thành công!");
+
+    }else{
+        notify("Sai tài khoản hoặc mật khẩu!");
+    }
+}
+
+// HIỆN / ẨN MẬT KHẨU
+function togglePassword(){
+
+    let p = document.getElementById("pass");
+
+    p.type = p.type === "password" ? "text" : "password";
+}
+
+// CHUYỂN TRANG
+function openPage(id,btn){
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".menu button").forEach(b=>{
+        b.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+}
+
+// BẬT TẮT CHỨC NĂNG
+function toggle(el,name){
+
+    el.classList.toggle("active");
+
+    let state = el.classList.contains("active")
+        ? "BẬT" : "TẮT";
+
+    addLog(name + " : " + state);
+    notify(name + " đã " + state);
+}
+
+// KÍCH HOẠT
+function activate(){
+
+    let btn = document.querySelector("#home .main-btn");
+
+    btn.classList.add("loading");
+    btn.innerText="ĐANG XỬ LÝ...";
+
+    document.getElementById("system").innerText="ĐANG CHẠY";
+
+    setTimeout(()=>{
+
+        btn.classList.remove("loading");
+        btn.innerText="🚀 KÍCH HOẠT HỆ THỐNG";
+
+        document.getElementById("system").innerText="SẴN SÀNG";
+
+        addLog("Hoàn thành thao tác kích hoạt mô phỏng");
+        notify("Hoàn tất thao tác!");
+
+    },1800);
+}
+
+// ĐẶT LẠI CẤU HÌNH
+function resetSystem(){
+
+    document.querySelectorAll(".switch").forEach((s,i)=>{
+        s.classList.toggle(
+            "active",
+            i===0 || i===2 || i===3 || i===4
+        );
+    });
+
+    document.getElementById("system").innerText="SẴN SÀNG";
+    document.getElementById("mode").innerText="BÌNH THƯỜNG";
+
+    addLog("Đặt lại cấu hình");
+    notify("Đã đặt lại cấu hình!");
+}
+
+// THÊM NHẬT KÝ
+function addLog(message){
+
+    let time = new Date().toLocaleTimeString("vi-VN");
+
+    let log = document.createElement("div");
+    log.className="log";
+
+    let span = document.createElement("span");
+    span.textContent = "["+time+"] ";
+
+    log.appendChild(span);
+    log.appendChild(document.createTextNode(message));
+
+    document.getElementById("logs").prepend(log);
+}
+
+// XÓA NHẬT KÝ
+function clearLogs(){
+
+    document.getElementById("logs").innerHTML="";
+    notify("Đã xóa nhật ký!");
+}
+
+// THÔNG BÁO
+function notify(message){
+
+    let t = document.getElementById("toast");
+
+    t.innerText=message;
+    t.classList.add("show");
+
+    setTimeout(()=>{
+        t.classList.remove("show");
+    },2200);
+}
+
+// SAO CHÉP THÔNG TIN
+function copyInfo(){
+
+    let info="AIMLOCK V5.0 | DEVELOPER: KAIIZ";
+
+    if(navigator.clipboard && window.isSecureContext){
+
+        navigator.clipboard.writeText(info).then(()=>{
+            notify("Đã sao chép thông tin!");
+        }).catch(()=>{
+            notify("Không thể sao chép!");
+        });
+
+    }else{
+        notify("Hãy mở trang bằng HTTPS để sao chép!");
+    }
+}
+
+// ĐĂNG XUẤT
+function logout(){
+
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("login").style.display="block";
+
+    document.getElementById("user").value="";
+    document.getElementById("pass").value="";
+
+    notify("Đã đăng xuất!");
+}
+
+// ĐỒNG HỒ
+function updateClock(){
+
+    let now = new Date();
+
+    document.getElementById("clock").innerText =
+        now.toLocaleTimeString("vi-VN",{
+            hour:"2-digit",
+            minute:"2-digit"
+        });
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+// NHẤN ENTER ĐỂ ĐĂNG NHẬP
+document.getElementById("pass").addEventListener("keydown",function(e){
+    if(e.key==="Enter") login();
+});
+
+</script>
+
+</body>
+</html>
